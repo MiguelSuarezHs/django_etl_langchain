@@ -1,0 +1,11 @@
+django
+djangorestframework
+psycopg[binary]
+pandas
+python-dotenv
+djangorestframework-simplejwt
+
+langchain
+langchain-google-genai
+langchain-experimental
+SQLAlchemy

@@ -1,0 +1,55 @@
+from django.db import models
+
+class Registro(models.Model):
+    tipo_documento = models.CharField(max_length=10, blank=True, null=True)
+    documento = models.CharField(max_length=30, blank=True, null=True)
+    nombre = models.CharField(max_length=150, blank=True, null=True)
+    producto = models.CharField(max_length=10, blank=True, null=True)
+    poliza = models.CharField(max_length=50, blank=True, null=True)
+    periodo = models.CharField(max_length=5, blank=True, null=True)
+    valor_asegurado = models.CharField(max_length=30, blank=True, null=True)
+    valor_prima = models.CharField(max_length=30, blank=True, null=True)
+    doc_cobro = models.CharField(max_length=30, blank=True, null=True)
+    fecha_ini = models.DateField(blank=True, null=True)
+    fecha_fin = models.DateField(blank=True, null=True)
+    dias = models.IntegerField(blank=True, null=True)
+    telefono_1 = models.CharField("Numero de telefono proporcionado por el cliente", max_length=20, blank=True, null=True)
+    telefono_2 = models.CharField("Numero de telefono proporcionado por el cliente", max_length=20, blank=True, null=True)
+    telefono_3 = models.CharField("Numero de telefono proporcionado por el cliente", max_length=20, blank=True, null=True)
+    ciudad = models.CharField(max_length=50, blank=True, null=True)
+    departamento = models.CharField(max_length=50, blank=True, null=True)
+    fecha_venta = models.DateField(blank=True, null=True)
+    fecha_nacimiento = models.DateField(blank=True, null=True)
+    tipo_trans = models.CharField(max_length=5, blank=True, null=True)
+    beneficiarios = models.TextField(blank=True, null=True)
+    genero = models.CharField(max_length=2, blank=True, null=True)
+    sucursal = models.CharField(max_length=50, blank=True, null=True)
+    tipo_cuenta = models.CharField(max_length=20, blank=True, null=True)
+    ultimos_digitos_cuenta = models.CharField(max_length=10, blank=True, null=True)
+    entidad_bancaria = models.CharField(max_length=5, blank=True, null=True)
+    nombre_banco = models.CharField(max_length=50, blank=True, null=True)
+    estado_debito = models.CharField(max_length=10, blank=True, null=True)
+    causal_rechazo = models.TextField(blank=True, null=True)
+    codigo_canal = models.CharField(max_length=5, blank=True, null=True)
+    descripcion_canal = models.CharField(max_length=100, blank=True, null=True)
+    codigo_estrategia = models.CharField(max_length=20, blank=True, null=True)
+    tipo_estrategia = models.CharField(max_length=20, blank=True, null=True)
+    correo_electronico = models.EmailField(max_length=254, blank=True, null=True)
+    
+    fecha_entrega_colmena = models.DateField(blank=True, null=True)
+    mes_a_trabajar = models.CharField(max_length=20, blank=True, null=True)
+    # id = models.CharField(max_length=10, blank=True, null=True, primary_key=True)
+    nombre_db = models.CharField(max_length=100, blank=True, null=True)
+
+    telefono = models.CharField("Su valor es 1 si el cliente autoriza que se comuniquen con él a través de este teléfono, vacío en caso contrario",max_length=1, blank=True, null=True)
+    whatsapp = models.CharField("Su valor es 1 si el cliente autoriza que se comuniquen con él a través de WhatsApp, vacío en caso contrario",max_length=1, blank=True, null=True)
+    texto = models.CharField("Su valor es 1 si el cliente autoriza que se comuniquen con él a través de mensajes de texto, vacío en caso contrario",max_length=1, blank=True, null=True)
+    email = models.CharField("Su valor es 1 si el cliente autoriza que se comuniquen con él a través de correo electrónico, vacío en caso contrario",max_length=1, blank=True, null=True)
+    fisica = models.CharField("Su valor es 1 si el cliente autoriza que se comuniquen con él a través de Correspondencia fisica, vacío en caso contrario",max_length=1, blank=True, null=True)
+
+    # Campos calculados con la lógica de negocio
+    mejor_canal = models.CharField(max_length=20, blank=True, null=True)
+    contactar_al = models.CharField(max_length=254, blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.nombre} ({self.documento})"

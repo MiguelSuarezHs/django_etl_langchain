@@ -1,0 +1,39 @@
+services:
+  # Servicio de la Base de Datos PostgreSQL
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    volumes:
+      - postgres_db_data2:/var/lib/postgresql/data/
+      # Monta el archivo init.sql para inicializar la base de datos con roles
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    # Carga las variables de entorno desde el archivo .env
+    # para configurar la base de datos.
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+
+  # Servicio de la Aplicación Django
+  backend:
+    # Construye la imagen de Docker usando el archivo 'dockerfile' 
+    # en el directorio actual.
+    build: .
+    container_name: django_app
+    # El comando para iniciar el servidor de Django.
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      # Monta el directorio actual del proyecto en /app dentro del contenedor.
+      # Esto permite que los cambios en tu código se reflejen al instante.
+      - .:/app
+    ports:
+      # Expone el puerto 8000 del contenedor al puerto 8000 de tu máquina.
+      - "8000:8000"
+    env_file:
+      - ./.env
+    # 'depends_on' asegura que el servicio 'db' se inicie antes que el servicio 'backend'.
+    depends_on:
+      - db
+
+volumes:
+  postgres_db_data2:
